@@ -86,7 +86,7 @@ const SITE = {
     // 반을 더하려면 { ... }, 한 줄을 복사해 붙이세요. photo 를 "" 로 비우면 아이콘이 나옵니다
     items: [
       { icon: "🌱", name: "새싹반", age: "1세", text: "포근한 매트와 손이 닿는 낮은 교구장에서 마음껏 탐색해요", photo: "images/class-saessak.jpg" },
-      { icon: "🍃", name: "풀잎반", age: "2세", text: "몸으로 느끼고 손으로 만지며 일상 속 작은 일을 스스로 해 봐요", photo: "" },
+      { icon: "🍃", name: "풀잎반", age: "2세", text: "몸으로 느끼고 손으로 만지며 일상 속 작은 일을 스스로 해 봐요", photo: "images/class-pulip.jpg" },
       { icon: "🌼", name: "들꽃반", age: "3세", text: "넓은 놀이 매트와 정리된 교구로 스스로 고르고 놀이해요", photo: "" },
       { icon: "🐦", name: "산새반", age: "4세", text: "넓은 교실에서 몸을 움직이고, 정리된 교구로 집중하는 힘을 길러요", photo: "images/class-sansae.jpg" },
       { icon: "🌲", name: "숲속반", age: "5세", text: "친구들과 함께 생각을 나누며 초등학교 생활을 준비해요", photo: "" },
