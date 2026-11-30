@@ -64,6 +64,24 @@ if (S.edu.show) sections.push({
   </div></section>`,
 });
 
+// 카드 모양 칸 (우리 반 소개, 시설 둘러보기)
+const cardSection = (key, icon) => {
+  const d = S[key];
+  if (!d || !d.show) return;
+  sections.push({
+    id: key, menu: d.menu || d.title,
+    html: `<section class="block" id="${key}"><div class="wrap">
+      ${head(icon, d.title, d.text)}
+      <div class="programs cards-${key}">${d.items.map((p) => `<div class="prog reveal">
+        <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(p.icon)}</div>
+        <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}${p.age ? ` <small class="age">${esc(p.age)}</small>` : ""}</h4><p>${esc(p.text)}</p></div>
+      </div>`).join("")}</div>
+    </div></section>`,
+  });
+};
+cardSection("classes", "🏫");
+cardSection("facility", "🏡");
+
 if (S.routine.show) sections.push({
   id: "routine", menu: "하루 일과",
   html: `<section class="block" id="routine"><div class="wrap">
