@@ -16,10 +16,11 @@ sections.push({
     <div class="hero-bg" style="background-image:url('${esc(S.hero.photo)}')"></div>
     <div class="wrap">
       <h1>${esc(S.hero.title)}</h1>
+      ${S.hero.tags ? `<div class="hero-tags">${S.hero.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
       <p>${esc(S.hero.text)}</p>
       <div class="hero-btns">
         ${S.enroll.show ? `<a class="btn btn-main" href="#enroll">${esc(S.hero.button1)} 🌿</a>` : ""}
-        ${S.story.show ? `<a class="btn btn-ghost" href="#story">${esc(S.hero.button2)} ♡</a>` : ""}
+        ${S.edu.show ? `<a class="btn btn-ghost" href="#edu">${esc(S.hero.button2)} ♡</a>` : ""}
       </div>
     </div>
     <a class="scroll-hint" href="#${S.day.show ? "day" : "about"}" aria-label="아래로">⌄</a>
@@ -56,8 +57,15 @@ if (S.edu.show) sections.push({
   html: `<section class="block" id="edu"><div class="wrap">
     ${head("🌳", S.edu.title)}
     <p class="quote reveal">${esc(S.edu.quote)}</p>
+    ${S.edu.quoteBy ? `<p class="quote-by reveal">${esc(S.edu.quoteBy)}</p>` : ""}
     <p class="edu-text reveal">${esc(S.edu.text)}</p>
-    <div class="programs">${S.edu.programs.map((p) => `<div class="prog reveal">
+    ${S.edu.pillars ? `<div class="pillars">${S.edu.pillars.map((p) => `<div class="pillar reveal">
+      <div class="pillar-icon">${esc(p.icon)}</div>
+      <span class="pillar-age">${esc(p.age)}</span>
+      <h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>
+    </div>`).join("")}</div>` : ""}
+    ${S.edu.programsTitle ? `<h3 class="sub-title reveal">${esc(S.edu.programsTitle)}</h3>` : ""}
+    <div class="programs cards-edu">${S.edu.programs.map((p) => `<div class="prog reveal">
       <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(p.icon)}</div>
       <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}</h4><p>${esc(p.text)}</p></div>
     </div>`).join("")}</div>
@@ -157,13 +165,17 @@ document.getElementById("brandSub").textContent = S.subName;
 if (S.logo) document.getElementById("brandLogo").innerHTML = `<img src="${esc(S.logo)}" alt="">`;
 
 document.getElementById("footName").textContent = S.name;
-document.getElementById("footInfo").innerHTML = `${esc(S.address)}<br>☎ ${esc(S.phone)}`;
+document.getElementById("footInfo").innerHTML = `${S.address ? esc(S.address) + "<br>" : ""}☎ ${esc(S.phone)}`;
 document.getElementById("footCopy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
 const linkNames = { blog: "블로그", instagram: "인스타그램", cafe: "카페·밴드", waitlist: "입소대기 신청" };
 document.getElementById("footLinks").innerHTML = Object.entries(S.links)
   .filter(([, u]) => u)
   .map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${linkNames[k] || k}</a>`)
   .join("");
+
+/* 휴대폰에서 언제든 누를 수 있는 전화 상담 단추 */
+if (S.phone) document.body.insertAdjacentHTML("beforeend",
+  `<a class="float-call" href="tel:${esc(S.phone.replace(/[^0-9]/g, ""))}" aria-label="전화 상담">📞 <span>전화 상담</span></a>`);
 
 /* ---------- 움직임 ---------- */
 const header = document.getElementById("header");

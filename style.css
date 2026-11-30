@@ -207,3 +207,52 @@ nav a { white-space: nowrap; }
   nav ul { flex-direction: column; padding: 10px 16px 18px; gap: 2px; }
   nav a, header.solid nav a { color: var(--text); text-shadow: none; padding: 12px 14px; }
 }
+
+/* ===== 오렌지몬테소리 꾸밈 ===== */
+.hero::after { background: linear-gradient(90deg, rgba(40,20,5,.62) 0%, rgba(40,20,5,.3) 55%, rgba(0,0,0,.05) 100%); }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.hero-tags span { padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.45); backdrop-filter: blur(6px); font-size: 14.5px; }
+
+.greet { white-space: pre-line; }
+.quote-by { text-align: center; margin-top: 8px; font-size: 14px; color: var(--text-soft); }
+
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 64px; }
+.pillar { position: relative; background: var(--card); border-radius: 28px; padding: 34px 28px 30px; box-shadow: 0 10px 30px rgba(232,119,46,.10); border-top: 6px solid var(--main); text-align: center; }
+.pillar:nth-child(1) { border-top-color: #8cc152; }
+.pillar:nth-child(2) { border-top-color: #4f9a5e; }
+.pillar-icon { width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 50%; background: var(--main-soft); display: grid; place-items: center; font-size: 38px; }
+.pillar-age { display: inline-block; font-size: 13.5px; color: var(--main); background: var(--main-soft); padding: 3px 12px; border-radius: 99px; }
+.pillar h4 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 25px; margin: 10px 0 10px; }
+.pillar p { font-size: 15.5px; color: var(--text-soft); text-align: left; word-break: keep-all; }
+
+.sub-title { text-align: center; font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; margin-bottom: 26px; }
+.sub-title::before { content: "🍊 "; }
+.cards-edu { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.cards-edu .prog-img { height: 120px; font-size: 52px; }
+.cards-edu .prog:nth-child(5n+1) .prog-img { background: #fdeedd; }
+.cards-edu .prog:nth-child(5n+2) .prog-img { background: #fff4c9; }
+.cards-edu .prog:nth-child(5n+3) .prog-img { background: #e3f1dc; }
+.cards-edu .prog:nth-child(5n+4) .prog-img { background: #e2eefa; }
+.cards-edu .prog:nth-child(5n+5) .prog-img { background: #f6e4ef; }
+.prog-body p, .e-note, .greet { word-break: keep-all; }
+
+.float-call { display: none; position: fixed; right: 16px; bottom: 18px; z-index: 50; background: var(--main); color: #fff; padding: 14px 20px; border-radius: 99px; font-size: 16px; box-shadow: 0 8px 22px rgba(232,119,46,.45); }
+@media (max-width: 860px) {
+  .pillars { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .float-call { display: block; }
+  .hero-tags span { font-size: 13px; }
+}
+.prog-img { overflow: hidden; }
+.prog-img img { display: block; }
+@media (max-width: 860px) {
+  .cards-classes .prog-img { height: 210px; }
+  .cards-edu { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cards-edu .prog-img { height: 84px; font-size: 40px; }
+  .cards-edu .prog-body { padding: 14px 14px 18px; }
+  .cards-edu .prog-body h4 { font-size: 19px; }
+  .cards-edu .prog-body p { font-size: 14px; }
+  .highlights { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hl { padding: 14px 6px; }
+  .hl b { font-size: 18px; }
+  .hl span { font-size: 12.5px; }
+}
