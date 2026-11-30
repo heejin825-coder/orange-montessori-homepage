@@ -187,6 +187,49 @@ document.getElementById("footLinks").innerHTML = Object.entries(S.links)
 if (S.phone) document.body.insertAdjacentHTML("beforeend",
   `<a class="float-call" href="tel:${esc(S.phone.replace(/[^0-9]/g, ""))}" aria-label="전화 상담">📞 <span>전화 상담</span></a>`);
 
+/* 화면 오른쪽에 늘 떠 있는 바로가기 (인스타그램 · 입소대기) */
+document.body.insertAdjacentHTML("beforeend", `<div class="quick">
+  ${S.links.instagram ? `<a class="quick-insta" href="${esc(S.links.instagram)}" target="_blank" rel="noopener"><i>📷</i><span>인스타그램</span></a>` : ""}
+  ${S.links.waitlist ? `<a class="quick-wait" href="${esc(S.links.waitlist)}" target="_blank" rel="noopener"><i>✏️</i><span>입소대기</span></a>` : ""}
+</div>`);
+
+/* 처음 들어오면 뜨는 안내 팝업 (content.js 의 popup) */
+const P = S.popup;
+const todayKey = "popupHidden-" + new Date().toISOString().slice(0, 10);
+let popupHidden = false;
+try { popupHidden = localStorage.getItem(todayKey) === "1"; } catch (e) {}
+if (P && P.show && !popupHidden) {
+  document.body.insertAdjacentHTML("beforeend", `<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-box">
+      <button class="popup-x" aria-label="닫기">✕</button>
+      <img class="popup-orange" src="images/orange.svg" alt="">
+      <h3 id="popupTitle">${esc(P.title)}</h3>
+      <p>${esc(P.text)}</p>
+      <div class="popup-btns">
+        ${S.links.instagram ? `<a class="pop-insta" href="${esc(S.links.instagram)}" target="_blank" rel="noopener">
+          <i>📷</i><b>${esc(P.instaTitle)}</b><small>${esc(P.instaText)}</small></a>` : ""}
+        ${S.links.waitlist ? `<a class="pop-wait" href="${esc(S.links.waitlist)}" target="_blank" rel="noopener">
+          <i>✏️</i><b>${esc(P.waitTitle)}</b><small>${esc(P.waitText)}</small></a>` : ""}
+      </div>
+      <div class="popup-foot">
+        <button class="popup-today">오늘 하루 보지 않기</button>
+        <button class="popup-close">닫기</button>
+      </div>
+    </div>
+  </div>`);
+  const pop = document.getElementById("popup");
+  const closePop = () => pop.classList.remove("open");
+  setTimeout(() => pop.classList.add("open"), 600);
+  pop.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
+  pop.querySelector(".popup-x").addEventListener("click", closePop);
+  pop.querySelector(".popup-close").addEventListener("click", closePop);
+  pop.querySelector(".popup-today").addEventListener("click", () => {
+    try { localStorage.setItem(todayKey, "1"); } catch (e) {}
+    closePop();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
+}
+
 /* ---------- 움직임 ---------- */
 const header = document.getElementById("header");
 const onScroll = () => header.classList.toggle("solid", S.hero.layout === "split" || window.scrollY > 60);
