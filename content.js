@@ -50,7 +50,7 @@ const SITE = {
   about: {
     show: true,
     title: "어린이집 소개",
-    photo: "images/class-supsok.jpg",
+    photo: "images/playground.jpg",
     headline: "아이 안에 있는 힘을 믿고,\n스스로 피어나도록 기다립니다.",
     greeting:
       "안녕하세요, 오렌지몬테소리 어린이집 원장 고은희입니다.\n1992년 문을 연 이후 30년 넘게 이 자리에서 서귀포의 아이들과 함께해 왔습니다.\n\n" +

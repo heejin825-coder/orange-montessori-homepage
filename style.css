@@ -372,3 +372,4 @@ nav a { white-space: nowrap; }
   .cards-edu.card-row .prog { flex: 0 1 calc((100% - 12px) / 2); }
   .row-label::before, .row-label::after { width: 22px; margin: 0 8px; }
 }
+.about-photo img { object-position: 64% center; }
