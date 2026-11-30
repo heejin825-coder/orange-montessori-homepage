@@ -102,7 +102,7 @@ const SITE = {
     items: [
       { icon: "🌱", name: "새싹반", age: "1세", text: "포근한 매트와 손이 닿는 낮은 교구장에서 마음껏 탐색해요", photo: "images/class-saessak.jpg" },
       { icon: "🍃", name: "풀잎반", age: "2세", text: "몸으로 느끼고 손으로 만지며 일상 속 작은 일을 스스로 해 봐요", photo: "images/class-pulip.jpg" },
-      { icon: "🌼", name: "들꽃반", age: "3세", text: "넓은 놀이 매트와 정리된 교구로 스스로 고르고 놀이해요", photo: "" },
+      { icon: "🌼", name: "들꽃반", age: "3세", text: "넓은 놀이 매트와 정리된 교구로 스스로 고르고 놀이해요", photo: "images/class-deulkkot.jpg" },
       { icon: "🐦", name: "산새반", age: "4세", text: "넓은 교실에서 몸을 움직이고, 정리된 교구로 집중하는 힘을 길러요", photo: "images/class-sansae.jpg" },
       { icon: "🌲", name: "숲속반", age: "5세", text: "친구들과 함께 생각을 나누며 초등학교 생활을 준비해요", photo: "images/class-supsok.jpg" },
     ],
@@ -116,8 +116,8 @@ const SITE = {
     text: "아이들이 안전하고 편안하게 지낼 수 있도록 깨끗하게 가꾸고 있어요.",
     items: [
       { icon: "🛝", name: "바깥 놀이터", text: "푸른 잔디와 미끄럼틀이 있는 넓은 놀이터", photo: "" },
-      { icon: "🥔", name: "텃밭 · 모래놀이터", text: "감자를 심고 가꾸며 자연의 변화를 느끼고, 모래 위에서 마음껏 놀아요", photo: "" },
-      { icon: "☕", name: "원장실 · 상담실", text: "부모님과 편안하게 이야기 나누는 공간", photo: "" },
+      { icon: "🥔", name: "텃밭 · 모래놀이터", text: "감자를 심고 가꾸며 자연의 변화를 느끼고, 모래 위에서 마음껏 놀아요", photo: "images/facility-garden.jpg" },
+      { icon: "☕", name: "원장실 · 상담실", text: "부모님과 편안하게 이야기 나누는 공간", photo: "images/facility-office.jpg" },
     ],
   },
 
