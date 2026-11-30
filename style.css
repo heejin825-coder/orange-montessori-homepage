@@ -306,3 +306,15 @@ nav a { white-space: nowrap; }
 .hero-insta { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--main); border-bottom: 1px dashed currentColor; padding-bottom: 2px; }
 .hero:not(.split) .hero-insta { color: #fff; }
 @media (max-width: 1240px) { .nav-insta span { display: inline; } .nav-insta { font-size: 16px !important; padding: 12px 14px !important; } }
+
+/* 3D 오렌지 캐릭터 */
+.brand-logo:has(img) { background: radial-gradient(circle at 35% 30%, #fff, #fff3e6); }
+.brand-logo img { object-fit: contain; padding: 3px; }
+.hero-photo::after { content: ""; width: 104px; height: 104px; top: -46px; left: -34px; background: url("images/orange.svg") center / contain no-repeat; box-shadow: none; border-radius: 0; animation: orangeBob 3.2s ease-in-out infinite; filter: drop-shadow(0 10px 14px rgba(200,90,10,.25)); }
+@keyframes orangeBob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+.sub-title::before { content: ""; display: inline-block; width: 34px; height: 34px; margin-right: 6px; vertical-align: -6px; background: url("images/orange.svg") center / contain no-repeat; }
+.pillar:nth-child(3) .pillar-icon { font-size: 0; background: var(--main-soft) url("images/orange.svg") center / 54px no-repeat; }
+@media (max-width: 860px) {
+  .hero-photo::after { width: 76px; height: 76px; top: -34px; left: -14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-photo::after { animation: none; } }
