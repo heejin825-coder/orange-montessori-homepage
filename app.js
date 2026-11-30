@@ -7,6 +7,21 @@ function head(icon, title, text) {
   return `<div class="sec-head reveal"><div class="icon">${icon}</div><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
 }
 
+// 카드 한 장
+const card = (p, n = 0) => `<div class="prog reveal c${n % 5}">
+  <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(p.icon)}</div>
+  <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}${p.age ? ` <small class="age">${esc(p.age)}</small>` : ""}</h4><p>${esc(p.text)}</p></div>
+</div>`;
+// rows: [2, 3] 처럼 주면 윗줄 2장 · 아랫줄 3장으로 가운데 맞춰 나눕니다. rowLabels 로 줄 이름도 달 수 있어요
+const cardRows = (items, rows, labels, cls) => {
+  if (!rows) return `<div class="programs ${cls}">${items.map((p, n) => card(p, n)).join("")}</div>`;
+  let i = 0;
+  return rows.map((n, r) => {
+    const start = i, part = items.slice(i, i + n); i += n;
+    return `${labels && labels[r] ? `<p class="row-label reveal">${esc(labels[r])}</p>` : ""}<div class="card-row ${cls}">${part.map((p, k) => card(p, start + k)).join("")}</div>`;
+  }).join("");
+};
+
 const sections = [];
 
 // 맨 위 큰 사진
@@ -68,10 +83,7 @@ if (S.edu.show) sections.push({
       <h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>
     </div>`).join("")}</div>` : ""}
     ${S.edu.programsTitle ? `<h3 class="sub-title reveal">${esc(S.edu.programsTitle)}</h3>` : ""}
-    <div class="programs cards-edu">${S.edu.programs.map((p) => `<div class="prog reveal">
-      <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : esc(p.icon)}</div>
-      <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}</h4><p>${esc(p.text)}</p></div>
-    </div>`).join("")}</div>
+    ${cardRows(S.edu.programs, S.edu.rows, null, "cards-edu")}
   </div></section>`,
 });
 
@@ -83,10 +95,7 @@ const cardSection = (key, icon) => {
     id: key, menu: d.menu || d.title,
     html: `<section class="block" id="${key}"><div class="wrap">
       ${head(icon, d.title, d.text)}
-      <div class="programs cards-${key}">${d.items.map((p) => `<div class="prog reveal">
-        <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(p.icon)}</div>
-        <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}${p.age ? ` <small class="age">${esc(p.age)}</small>` : ""}</h4><p>${esc(p.text)}</p></div>
-      </div>`).join("")}</div>
+      ${cardRows(d.items, d.rows, d.rowLabels, "cards-" + key)}
     </div></section>`,
   });
 };
