@@ -12,16 +12,19 @@ const sections = [];
 // 맨 위 큰 사진
 sections.push({
   id: "top", menu: "홈",
-  html: `<section class="hero" id="top">
-    <div class="hero-bg" style="background-image:url('${esc(S.hero.photo)}')"></div>
-    <div class="wrap">
+  html: `<section class="hero${S.hero.layout === "split" ? " split" : ""}" id="top">
+    ${S.hero.layout === "split" ? "" : `<div class="hero-bg" style="background-image:url('${esc(S.hero.photo)}')"></div>`}
+    <div class="wrap"><div class="hero-text">
       <h1>${esc(S.hero.title)}</h1>
       ${S.hero.tags ? `<div class="hero-tags">${S.hero.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
       <p>${esc(S.hero.text)}</p>
       <div class="hero-btns">
-        ${S.enroll.show ? `<a class="btn btn-main" href="#enroll">${esc(S.hero.button1)} 🌿</a>` : ""}
-        ${S.edu.show ? `<a class="btn btn-ghost" href="#edu">${esc(S.hero.button2)} ♡</a>` : ""}
+        ${S.links.waitlist ? `<a class="btn btn-main" href="${esc(S.links.waitlist)}" target="_blank" rel="noopener">${esc(S.hero.button1)} ✏️</a>` : ""}
+        ${S.enroll.show ? `<a class="btn btn-ghost" href="#enroll">${esc(S.hero.button2)} 🌿</a>` : ""}
       </div>
+      ${S.links.instagram ? `<a class="hero-insta" href="${esc(S.links.instagram)}" target="_blank" rel="noopener">📷 인스타그램에서 아이들의 하루 보기 →</a>` : ""}
+    </div>
+    ${S.hero.layout === "split" ? `<div class="hero-photo"><img src="${esc(S.hero.photo)}" alt="${esc(S.name)} 전경"></div>` : ""}
     </div>
     <a class="scroll-hint" href="#${S.day.show ? "day" : "about"}" aria-label="아래로">⌄</a>
   </section>`,
@@ -128,6 +131,11 @@ if (S.enroll.show) sections.push({
         </div>
       </div>
     </div>
+    ${S.enroll.wait && S.links.waitlist ? `<div class="wait reveal" id="wait">
+      <div class="wait-text"><h3>✏️ ${esc(S.enroll.wait.title)}</h3><p>${esc(S.enroll.wait.text)}</p>
+        <a class="btn btn-main wait-btn" href="${esc(S.links.waitlist)}" target="_blank" rel="noopener">${esc(S.enroll.wait.button)} →</a></div>
+      <ol class="wait-steps">${S.enroll.wait.steps.map((t, i) => `<li><b>${i + 1}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+    </div>` : ""}
   </div></section>`,
 });
 
@@ -154,7 +162,9 @@ if (S.location.show) {
 
 /* ---------- 화면에 그리기 ---------- */
 document.getElementById("main").innerHTML = sections.map((s) => s.html).join("");
-document.getElementById("navList").innerHTML = sections.map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("");
+document.getElementById("navList").innerHTML = sections.map((s) => `<li><a href="#${s.id}">${esc(s.menu)}</a></li>`).join("")
+  + (S.links.instagram ? `<li><a class="nav-insta" href="${esc(S.links.instagram)}" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램">📷<span> 인스타그램</span></a></li>` : "")
+  + (S.links.waitlist ? `<li><a class="nav-cta" href="${esc(S.links.waitlist)}" target="_blank" rel="noopener">입소대기 신청</a></li>` : "");
 
 document.title = S.name;
 document.querySelector('meta[name="description"]').content = S.description;
@@ -167,7 +177,7 @@ if (S.logo) document.getElementById("brandLogo").innerHTML = `<img src="${esc(S.
 document.getElementById("footName").textContent = S.name;
 document.getElementById("footInfo").innerHTML = `${S.address ? esc(S.address) + "<br>" : ""}☎ ${esc(S.phone)}`;
 document.getElementById("footCopy").textContent = `© ${new Date().getFullYear()} ${S.name}`;
-const linkNames = { blog: "블로그", instagram: "인스타그램", cafe: "카페·밴드", waitlist: "입소대기 신청" };
+const linkNames = { blog: "블로그", instagram: "📷 인스타그램", cafe: "카페·밴드", waitlist: "아이사랑 입소대기 신청" };
 document.getElementById("footLinks").innerHTML = Object.entries(S.links)
   .filter(([, u]) => u)
   .map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${linkNames[k] || k}</a>`)
@@ -179,7 +189,7 @@ if (S.phone) document.body.insertAdjacentHTML("beforeend",
 
 /* ---------- 움직임 ---------- */
 const header = document.getElementById("header");
-const onScroll = () => header.classList.toggle("solid", window.scrollY > 60);
+const onScroll = () => header.classList.toggle("solid", S.hero.layout === "split" || window.scrollY > 60);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
@@ -203,3 +213,23 @@ document.querySelectorAll(".story").forEach((el) => el.addEventListener("click",
 }));
 lb.addEventListener("click", () => lb.classList.remove("open"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+/* ---------- 마우스를 따라오는 반짝이 (content.js 의 sparkle) ---------- */
+if (S.sparkle && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const colors = ["#ffb347", "#ff8a3d", "#ffd84d", "#ffffff", "#9fd36b"];
+  const shapes = ["✦", "✧", "★", "•"];
+  let last = 0;
+  document.addEventListener("mousemove", (e) => {
+    const now = performance.now();
+    if (now - last < 28) return;
+    last = now;
+    const el = document.createElement("span");
+    el.className = "sparkle";
+    el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+    const size = 10 + Math.random() * 12;
+    el.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;font-size:${size}px;color:${colors[Math.floor(Math.random() * colors.length)]};`
+      + `--dx:${(Math.random() - 0.5) * 50}px;--dy:${20 + Math.random() * 40}px;--rot:${(Math.random() - 0.5) * 240}deg;`;
+    document.body.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }, { passive: true });
+}

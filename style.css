@@ -256,3 +256,53 @@ nav a { white-space: nowrap; }
   .hl b { font-size: 18px; }
   .hl span { font-size: 12.5px; }
 }
+
+/* 첫 화면 — 글은 왼쪽, 사진은 오른쪽 액자 (content.js 의 hero.layout: "split") */
+.hero.split { height: auto; max-height: none; min-height: 0; padding: 128px 0 96px; background: radial-gradient(circle at 88% 12%, #ffdcb8 0, transparent 42%), radial-gradient(circle at 8% 92%, #e6f3da 0, transparent 38%), linear-gradient(160deg, #fffaf3, #fdeedd); }
+.hero.split::after { display: none; }
+.hero.split .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; color: var(--text); }
+.hero.split h1 { text-shadow: none; font-size: clamp(34px, 4.4vw, 58px); }
+.hero.split h1::first-line { color: var(--main); }
+.hero.split p { color: var(--text-soft); opacity: 1; }
+.hero.split .hero-tags span { background: #fff; border-color: #f6d3b5; color: var(--main); backdrop-filter: none; }
+.hero.split .btn-ghost { background: #fff; border: 1px solid var(--line); }
+.hero.split .scroll-hint { display: none; }
+.hero-photo { position: relative; }
+.hero-photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 2px dashed var(--main); border-radius: 40px; opacity: .45; }
+.hero-photo img { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 40px; box-shadow: 0 24px 50px rgba(232,119,46,.22); }
+.hero-photo::after { content: "🍊"; position: absolute; top: -22px; left: -18px; width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 34px; box-shadow: 0 8px 20px rgba(0,0,0,.1); }
+@media (max-width: 860px) {
+  .hero.split { padding: 100px 0 64px; }
+  .hero.split .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero-photo { margin: 0 10px 0 0; }
+  .hero-photo::before { inset: 12px -10px -12px 10px; border-radius: 28px; }
+  .hero-photo img { border-radius: 28px; }
+  .hero-photo::after { width: 50px; height: 50px; font-size: 26px; top: -16px; left: -8px; }
+}
+
+/* 입소대기 신청 */
+.nav-cta { background: var(--main); color: #fff !important; text-shadow: none !important; margin-left: 6px; }
+.nav-cta:hover { background: #d4661f !important; color: #fff !important; }
+.wait { margin-top: 28px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center; padding: 36px 40px; border-radius: 28px; background: linear-gradient(135deg, #ff9a4d, var(--main)); color: #fff; box-shadow: 0 16px 40px rgba(232,119,46,.28); }
+.wait h3 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; }
+.wait p { margin: 10px 0 22px; opacity: .95; word-break: keep-all; }
+.wait-btn { background: #fff !important; color: var(--main) !important; }
+.wait-steps { list-style: none; display: grid; gap: 10px; }
+.wait-steps li { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 16px; padding: 12px 16px; word-break: keep-all; }
+.wait-steps b { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--main); display: grid; place-items: center; font-size: 15px; }
+@media (max-width: 860px) {
+  .wait { grid-template-columns: 1fr; padding: 28px 22px; gap: 22px; }
+  .nav-cta { margin: 6px 0 0; text-align: center; }
+}
+
+/* 반짝이 */
+.sparkle { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); text-shadow: 0 0 6px rgba(255,200,80,.9); animation: sparkle 0.9s ease-out forwards; }
+@keyframes sparkle {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2) rotate(var(--rot)); }
+}
+.nav-insta span { display: none; }
+.nav-insta { font-size: 18px !important; padding: 6px 10px !important; }
+.hero-insta { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--main); border-bottom: 1px dashed currentColor; padding-bottom: 2px; }
+.hero:not(.split) .hero-insta { color: #fff; }
+@media (max-width: 1240px) { .nav-insta span { display: inline; } .nav-insta { font-size: 16px !important; padding: 12px 14px !important; } }
