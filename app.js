@@ -83,7 +83,7 @@ if (S.edu.show) sections.push({
       <h4>${esc(p.name)}</h4><p>${esc(p.text)}</p>
     </div>`).join("")}</div>` : ""}
     ${S.edu.programsTitle ? `<h3 class="sub-title reveal">${esc(S.edu.programsTitle)}</h3>` : ""}
-    ${cardRows(S.edu.programs, S.edu.rows, null, "cards-edu")}
+    ${cardRows(S.edu.programs, S.edu.rows, S.edu.rowLabels, "cards-edu")}
   </div></section>`,
 });
 

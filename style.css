@@ -373,3 +373,7 @@ nav a { white-space: nowrap; }
   .row-label::before, .row-label::after { width: 22px; margin: 0 8px; }
 }
 .about-photo img { object-position: 64% center; }
+/* 셋째 기둥(환경교육)은 아이콘 그대로 */
+.pillar:nth-child(3) { border-top-color: #4fa3a5; }
+.pillar:nth-child(3) .pillar-icon { font-size: 38px; background: #e2f2f1; }
+.cards-edu .prog-img { height: 140px; font-size: 60px; }
