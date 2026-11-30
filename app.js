@@ -9,8 +9,9 @@ function head(icon, title, text) {
 
 // 카드 한 장
 const card = (p, n = 0) => `<div class="prog reveal c${n % 5}">
-  <div class="prog-img">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : esc(p.icon)}</div>
-  <div class="prog-body"><h4>${esc(p.icon)} ${esc(p.name)}${p.age ? ` <small class="age">${esc(p.age)}</small>` : ""}</h4><p>${esc(p.text)}</p></div>
+  <div class="prog-img${p.photo ? "" : " no-photo"}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : `<span class="icon-bubble">${esc(p.icon)}</span>`}</div>
+  <div class="prog-body"><h4>${p.photo ? esc(p.icon) + " " : ""}${esc(p.name)}${p.age ? ` <small class="age">${esc(p.age)}</small>` : ""}</h4><p>${esc(p.text)}</p>
+    ${p.tags ? `<div class="prog-tags">${p.tags.map((t) => `<span>#${esc(t)}</span>`).join("")}</div>` : ""}</div>
 </div>`;
 // rows: [2, 3] 처럼 주면 윗줄 2장 · 아랫줄 3장으로 가운데 맞춰 나눕니다. rowLabels 로 줄 이름도 달 수 있어요
 const cardRows = (items, rows, labels, cls) => {

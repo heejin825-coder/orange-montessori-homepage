@@ -377,3 +377,18 @@ nav a { white-space: nowrap; }
 .pillar:nth-child(3) { border-top-color: #4fa3a5; }
 .pillar:nth-child(3) .pillar-icon { font-size: 38px; background: #e2f2f1; }
 .cards-edu .prog-img { height: 140px; font-size: 60px; }
+
+/* 사진 없는 카드 — 물방울 무늬 + 동그란 아이콘 */
+.prog-img.no-photo { position: relative; background-image: radial-gradient(rgba(255,255,255,.75) 2px, transparent 2.5px); background-size: 18px 18px; }
+.icon-bubble { width: 92px; height: 92px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 46px; box-shadow: 0 10px 22px rgba(0,0,0,.08), inset 0 -6px 0 rgba(0,0,0,.04); transition: transform .3s; }
+.prog:hover .icon-bubble { transform: scale(1.08) rotate(-6deg); }
+.cards-edu .prog-img { height: 150px; }
+.prog-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.prog-tags span { font-size: 13px; padding: 4px 11px; border-radius: 99px; background: var(--main-soft); color: var(--main); font-weight: 700; }
+.cards-edu .c1 .prog-tags span { background: #fff1c2; color: #b07a00; }
+.cards-edu .c2 .prog-tags span { background: #dff0d6; color: #3f8a2a; }
+@media (max-width: 860px) {
+  .cards-edu.card-row .prog { flex-basis: 100%; }
+  .cards-edu .prog-img { height: 120px; }
+  .icon-bubble { width: 72px; height: 72px; font-size: 36px; }
+}
